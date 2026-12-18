@@ -1,0 +1,29 @@
+# Hardware specific to Ninja-PC (ASUS ROG STRIX X870E-H, Ryzen 9 9950X,
+# Radeon RX 9070 XT + Radeon 610M iGPU, Realtek RTL8126 + RTL8922AE).
+# Equivalent of hardware-configuration.nix, minus filesystems (disko does those).
+# Compare against `nixos-generate-config --no-filesystems --show-hardware-config`
+# from the installer.
+{
+  flake.modules.nixos.ninja-pc = {
+    boot.initrd.availableKernelModules = [
+      "nvme"
+      "xhci_pci"
+      "ahci"
+      "thunderbolt"
+      "usbhid"
+      "usb_storage"
+      "uas"
+      "sd_mod"
+    ];
+    boot.kernelModules = [ "kvm-amd" ];
+
+    hardware.cpu.amd.updateMicrocode = true;
+    hardware.enableRedistributableFirmware = true;
+
+    hardware.graphics = {
+      enable = true;
+      enable32Bit = true; # Steam / Wine
+    };
+    hardware.amdgpu.initrd.enable = true; # early KMS for Plymouth
+  };
+}

@@ -1,0 +1,54 @@
+# The `ghost` user: NixOS account + home-manager profile.
+# A host gets this user by importing `nixos.ghost`.
+{ config, ... }:
+let
+  inherit (config.flake.modules) nixos homeManager;
+in
+{
+  flake.modules.nixos.ghost =
+    { pkgs, ... }:
+    {
+      imports = [
+        nixos.home-manager
+        nixos.zsh
+      ];
+
+      users.users.ghost = {
+        isNormalUser = true;
+        description = "Ghost Ninja";
+        shell = pkgs.zsh;
+        extraGroups = [
+          "wheel"
+          "networkmanager"
+          "video"
+          "audio"
+          "input"
+          "lp"
+          "gamemode"
+          "uinput"
+        ];
+        # Only used when the account is first created. Change it with `passwd`.
+        initialPassword = "changeme";
+      };
+
+      home-manager.users.ghost.imports = [ homeManager.ghost ];
+    };
+
+  flake.modules.homeManager.ghost = {
+    imports = with homeManager; [
+      zsh
+      git
+      ssh
+      ghostty
+      emacs
+      dev
+    ];
+
+    home.username = "ghost";
+    home.homeDirectory = "/home/ghost";
+    home.stateVersion = "26.11";
+
+    xdg.enable = true;
+    programs.home-manager.enable = true;
+  };
+}
