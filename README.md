@@ -1,4 +1,4 @@
-# nixos-config
+# ghost-nixos
 
 NixOS flake for my machines using the **dendritic pattern**: every `.nix` file
 under `modules/` is a [flake-parts](https://flake.parts) module, auto-imported by
@@ -43,7 +43,7 @@ nix fmt               # format
    (`nmtui` for Wi-Fi, or plug in ethernet).
 3. Fetch the config and partition/format/mount with disko:
    ```sh
-   git clone https://github.com/ElectricGhostNinja/nixos-config /tmp/cfg
+   git clone https://github.com/ElectricGhostNinja/ghost-nixos /tmp/cfg
    sudo nix --experimental-features "nix-command flakes" \
      run github:nix-community/disko/latest -- \
      --mode destroy,format,mount --flake /tmp/cfg#Ninja-PC
