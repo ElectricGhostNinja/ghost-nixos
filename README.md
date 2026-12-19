@@ -113,9 +113,12 @@ nix fmt               # format
    profile choice and would open an empty profile. Run `firefox -P` once and
    pick `default-release` (untick "ask at startup"), or just sign in to
    Firefox Sync.
-7. **Mail (mu4e):** run `mail-setup you@gmail.com`. It writes the personal
-   mail files (kept out of git, since this repo is public), asks for the Gmail
-   app password (stored in the keyring) and does the first sync into `~/Mail`.
+7. **Mail (mu4e):** run `mail-setup --passwords ~/Documents/passwords.txt a@gmail.com b@gmail.com ...`
+   (all accounts, first = default sender; without `--passwords` it prompts).
+   It writes the personal mail files (kept out of git, since this repo is
+   public), stores the Gmail app passwords (keyring, or
+   `~/.local/share/mail-passwords` if the keyring is unavailable) and does the
+   first sync into `~/Mail`.
    Then `C-c m` in Emacs/Neomacs. See `modules/programs/mail/`.
 8. **Games on the external drive** — see below. Nothing needs re-downloading.
 
