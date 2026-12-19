@@ -16,6 +16,14 @@
         virtualisation = {
           memorySize = 8192;
           cores = 6;
+          # A 3D-capable virtual GPU (virgl, rendered by the host's GPU). The
+          # default plain VGA has no GPU at all, so Umbriel can't start (blank
+          # screen) and Neomacs can't render.
+          qemu.options = [
+            "-vga none"
+            "-device virtio-vga-gl"
+            "-display gtk,gl=on"
+          ];
         };
       };
     };

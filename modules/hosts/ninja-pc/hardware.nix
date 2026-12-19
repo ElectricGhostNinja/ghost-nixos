@@ -4,7 +4,9 @@
 # Compare against `nixos-generate-config --no-filesystems --show-hardware-config`
 # from the installer.
 {
-  flake.modules.nixos.ninja-pc = {
+  flake.modules.nixos.ninja-pc =
+    { pkgs, ... }:
+    {
     boot.initrd.availableKernelModules = [
       "nvme"
       "xhci_pci"
@@ -20,10 +22,23 @@
     hardware.cpu.amd.updateMicrocode = true;
     hardware.enableRedistributableFirmware = true;
 
+    # Mesa: RADV (Vulkan) + radeonsi (OpenGL, VA-API video decode) for the
+    # RX 9070 XT and the 610M iGPU; 64- and 32-bit (Steam / Wine).
     hardware.graphics = {
       enable = true;
-      enable32Bit = true; # Steam / Wine
+      enable32Bit = true;
+      extraPackages = [ pkgs.mesa.opencl ]; # OpenCL via Rusticl (CachyOS: opencl-mesa)
     };
+    environment.sessionVariables.RUSTICL_ENABLE = "radeonsi";
     hardware.amdgpu.initrd.enable = true; # early KMS for Plymouth
+
+    # Checking tools (CachyOS: mesa-utils, vulkan-tools): glxinfo, vulkaninfo,
+    # vainfo, clinfo.
+    environment.systemPackages = with pkgs; [
+      mesa-demos
+      vulkan-tools
+      libva-utils
+      clinfo
+    ];
   };
 }

@@ -55,6 +55,17 @@ nix build .#nixosConfigurations.Ninja-PC.config.system.build.vmWithDisko
 ./result/bin/disko-vm      # real disko layout; log in ghost / changeme
 ```
 
+The VM has a 3D virtual GPU (needed by Umbriel and Neomacs). On NixOS that
+just works. From another distro, Nix's QEMU can't see the host's GL drivers,
+so point it at Nix's Mesa:
+
+```sh
+M=$(nix build --no-link --print-out-paths .#nixosConfigurations.Ninja-PC.pkgs.mesa)
+__EGL_VENDOR_LIBRARY_FILENAMES=$M/share/glvnd/egl_vendor.d/50_mesa.json \
+LIBGL_DRIVERS_PATH=$M/lib/dri GBM_BACKENDS_PATH=$M/lib/gbm LD_LIBRARY_PATH=$M/lib \
+  ./result/bin/disko-vm
+```
+
 ## Day to day
 
 ```sh
