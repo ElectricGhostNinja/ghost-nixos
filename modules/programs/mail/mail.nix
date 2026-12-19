@@ -1,7 +1,7 @@
 # Mail: mu4e in Emacs/Neomacs, Gmail over IMAP (mbsync) + SMTP (msmtp).
 #
 # The repo is public, so nothing personal lives here: run
-#   mail-setup you@gmail.com
+#   mail-setup [--passwords FILE] you@gmail.com [other@gmail.com ...]
 # once per machine. It writes ~/.config/isyncrc, ~/.config/msmtp/config and
 # ~/.config/emacs/init-mail.el (git-ignored by NeoSimple), stores the Gmail
 # app password in the keyring, and does the first sync into ~/Mail.
