@@ -108,6 +108,12 @@
 
           # Machine-local, untracked overrides
           [[ -f "$ZDOTDIR/local.zsh" ]] && source "$ZDOTDIR/local.zsh"
+
+          # System info on new terminals only: not in nested shells, editors'
+          # terminals or when output isn't a TTY. NO_FASTFETCH=1 to skip.
+          if [[ -o interactive && -t 1 && $SHLVL -le 1 && -z $INSIDE_EMACS && -z $NO_FASTFETCH ]]; then
+            ${lib.getExe pkgs.fastfetch}
+          fi
         '';
       };
     };
