@@ -102,8 +102,8 @@ nix fmt               # format
    sudo nixos-install --flake /tmp/cfg#Ninja-PC --no-root-passwd \
      --option extra-substituters "https://eval-exec.cachix.org https://nix-wpe-webkit.cachix.org" \
      --option extra-trusted-public-keys "eval-exec.cachix.org-1:xvopUI7X7+Vt1gaSsWJ0PQFPP66vs8v5iIaz6boxf64= nix-wpe-webkit.cachix.org-1:ItCjHkz1Y5QcwqI9cTGNWHzcox4EqcXqKvOygxpwYHE="
-   sudo cp -r /tmp/cfg /mnt/home/ghost/nixos-config
-   sudo chown -R 1000:1000 /mnt/home/ghost/nixos-config
+   sudo cp -r /tmp/cfg /mnt/home/ghost/ghost-nixos
+   sudo chown -R 1000:1000 /mnt/home/ghost/ghost-nixos
    reboot
    ```
 6. Log in as `ghost` / `changeme`, run `passwd`. Restore backups selectively —

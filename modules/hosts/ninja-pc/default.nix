@@ -36,7 +36,7 @@ in
     networking.hostName = "Ninja-PC";
     nixpkgs.hostPlatform = "x86_64-linux";
 
-    programs.nh.flake = "/home/ghost/nixos-config";
+    programs.nh.flake = "/home/ghost/ghost-nixos";
 
     # Set once at install time; don't change it on upgrades.
     system.stateVersion = "26.11";
