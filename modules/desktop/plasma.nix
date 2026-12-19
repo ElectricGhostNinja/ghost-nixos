@@ -29,6 +29,9 @@
         ++ (with pkgs; [
           wl-clipboard
           gnome-disk-utility
+          # Gruvbox look (color scheme lives in ~/.local/share/color-schemes)
+          gruvbox-plus-icons # icon theme "Gruvbox-Plus-Dark"
+          capitaine-cursors-themed # cursor theme "Capitaine Cursors (Gruvbox)"
         ]);
     };
 }
