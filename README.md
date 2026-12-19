@@ -70,7 +70,7 @@ nix fmt               # format
 > not touched.
 
 1. **Back up** to an external drive: `~` (at least `.ssh`, `Documents`,
-   `Pictures`, `Projects`, `.fonts`, `.local/share/Steam` if you don't want to
+   `Pictures`, `Projects`, `.fonts`, `.local/share/data/Mega Limited` (MEGA login + syncs), `.local/share/Steam` if you don't want to
    redownload, KDE configs in `.config`), and `/var/lib/jellyfin` (needs sudo).
 2. Boot the NixOS **minimal ISO** (Ventoy is fine). Get online
    (`nmtui` for Wi-Fi, or plug in ethernet).
@@ -96,7 +96,7 @@ nix fmt               # format
    reboot
    ```
 6. Log in as `ghost` / `changeme`, run `passwd`. Restore backups selectively —
-   **don't** restore `~/.config/zsh`, `~/.ssh/config` or `~/.config/ghostty`
+   **don't** restore `~/.config/zsh`, `~/.ssh/config`, `~/.config/ghostty` or `~/.config/autostart/megasync.desktop`
    (home-manager owns those now). `~/.config/emacs` (NeoSimple) is cloned automatically and stays a normal git checkout: edit, commit and `git pull` it there.
 7. **Games on the external drive** — see below. Nothing needs re-downloading.
 

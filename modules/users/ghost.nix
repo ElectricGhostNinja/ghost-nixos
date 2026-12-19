@@ -49,6 +49,7 @@ in
       ghostty
       emacs
       neomacs
+      mega
       dev
     ];
 
