@@ -40,12 +40,20 @@
       home.file.".local/bin/emacs-launcher".source =
         config.lib.file.mkOutOfStoreSymlink "${dir}/emacs-launcher";
 
-      # Before linkGeneration: the tree-sitter link above would otherwise create
-      # ~/.config/emacs first and the clone would be skipped.
+      # Test for .git, not the directory: the tree-sitter link above creates
+      # ~/.config/emacs, so after one failed (offline) clone the directory
+      # exists and a plain -e check would skip the clone forever. Clone to a
+      # temp dir and copy in, since git won't clone into a non-empty directory.
       home.activation.cloneNeoSimple = lib.hm.dag.entryBetween [ "linkGeneration" ] [ "writeBoundary" ] ''
-        if [ ! -e "${dir}" ]; then
-          run ${lib.getExe pkgs.git} clone ${repo} "${dir}" \
-            || echo "NeoSimple clone failed (offline?); it will be retried on the next activation" >&2
+        if [ ! -e "${dir}/.git" ]; then
+          tmp=$(mktemp -d)
+          if run ${lib.getExe pkgs.git} clone ${repo} "$tmp/NeoSimple"; then
+            run mkdir -p "${dir}"
+            run cp -an "$tmp/NeoSimple/." "${dir}/"
+          else
+            echo "NeoSimple clone failed (offline?); it will be retried on the next activation" >&2
+          fi
+          rm -rf "$tmp"
         fi
       '';
     };
