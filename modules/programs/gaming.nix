@@ -23,6 +23,7 @@
       environment.systemPackages = with pkgs; [
         mangohud
         lutris
+        heroic # GOG / Epic / Amazon
         wineWow64Packages.stable
         winetricks
         protonplus

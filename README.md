@@ -82,7 +82,20 @@ nix fmt               # format
 6. Log in as `ghost` / `changeme`, run `passwd`. Restore backups selectively —
    **don't** restore `~/.config/zsh`, `~/.ssh/config` or `~/.config/ghostty`
    (home-manager owns those now). `~/.config/emacs` is cloned automatically.
-7. **Steam library** (external `STEAM GAMES` drive): plug it in any time — it
-   automounts at `/mnt/STEAM GAMES` on first access. Once, in Steam: Settings →
-   Storage → Add Drive → `/mnt/STEAM GAMES/SteamLibrary`. Steam picks up the
-   existing games; no re-download.
+7. **Games on the external drive** — see below. Nothing needs re-downloading.
+
+## Games on the external `STEAM GAMES` drive
+
+The drive automounts at `/mnt/STEAM GAMES` on first access (plug in any time).
+Inside Wine/Proton it is drive `K:`. Everything big lives here so a reinstall
+never re-downloads games.
+
+| What | Where on the drive | After a fresh install |
+|---|---|---|
+| Steam library | `SteamLibrary/` | Steam → Settings → Storage → Add Drive → `/mnt/STEAM GAMES/SteamLibrary` |
+| WoW Forever (Battle.net) | `Games/World of Warcraft/` | Add `Battle.net Launcher.exe` as a non-Steam game, compatibility → **GE-Proton**; in Battle.net: WoW → *Locate the game* → `K:\Games\World of Warcraft`. WowUp → `/mnt/STEAM GAMES/Games/World of Warcraft/_forever_/Wow.exe` |
+| Heroic (GOG/Epic) games | `Games/<game>/` | Heroic → Settings → install path `/mnt/STEAM GAMES/Games`, prefix folder `/mnt/STEAM GAMES/Games/Prefixes`; then on each game: Install → **Import Game** → its folder |
+| Heroic Wine prefixes | `Games/Prefixes/` | picked up automatically once the prefix folder is set |
+
+Battle.net installs into the folder you pick **plus** `World of Warcraft`, so
+choose `K:\Games`, not `K:\Games\World of Warcraft`.
