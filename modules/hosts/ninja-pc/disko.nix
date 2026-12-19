@@ -74,8 +74,8 @@
 
     # Mount points inside a home dir are created root-owned; hand them to ghost.
     systemd.tmpfiles.rules = [
-      "d /home/ghost 0700 ghost users -"
-      "d /home/ghost/.cache 0700 ghost users -"
+      "d /home/ghost 0700 ghost ghost -"
+      "d /home/ghost/.cache 0700 ghost ghost -"
     ];
 
     # Hibernation: systemd stores the swapfile location in the HibernateLocation

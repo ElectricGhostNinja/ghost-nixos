@@ -17,8 +17,10 @@ in
       boot
       btrfs
       performance
-      # desktop
+      # desktop — both: pick Plasma or Umbriel/Noctalia at login.
+      # Drop `plasma` to go Noctalia-only (noctalia-greeter takes over).
       plasma
+      noctalia
       audio
       fonts
       bluetooth

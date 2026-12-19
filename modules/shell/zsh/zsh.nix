@@ -43,6 +43,8 @@
         VISUAL = "nvim";
         MANPAGER = "sh -c 'col -bx | bat -l man -p'";
         MANROFFOPT = "-c";
+        # Prompt theme; override (e.g. in local.zsh's parent env) to switch themes
+        OH_MY_POSH_CONFIG = "${pkgs.oh-my-posh}/share/oh-my-posh/themes/amro.omp.json";
       };
 
       programs.zsh = {
@@ -54,6 +56,7 @@
           size = 100000;
           save = 100000;
           share = true;
+          append = true; # zsh default; HM would otherwise unset it
           ignoreDups = true;
           ignoreSpace = true;
           expireDuplicatesFirst = true;
@@ -101,7 +104,7 @@
           # Prompt
           export VIRTUAL_ENV_DISABLE_PROMPT=1
           FUNCNEST=100
-          eval "$(${lib.getExe pkgs.oh-my-posh} init zsh --config ${pkgs.oh-my-posh}/share/oh-my-posh/themes/amro.omp.json)"
+          eval "$(${lib.getExe pkgs.oh-my-posh} init zsh --config "''${OH_MY_POSH_CONFIG:-${pkgs.oh-my-posh}/share/oh-my-posh/themes/amro.omp.json}")"
 
           # Machine-local, untracked overrides
           [[ -f "$ZDOTDIR/local.zsh" ]] && source "$ZDOTDIR/local.zsh"

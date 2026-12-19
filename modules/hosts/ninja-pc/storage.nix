@@ -14,6 +14,13 @@
     in
     {
       fileSystems = {
+        # Steam library: /mnt/STEAM GAMES/SteamLibrary (51 games, ~1.3T).
+        # Plug in any time: the automount fires on first access, and Steam's
+        # bubblewrap sandbox binds /mnt with slave propagation, so a mount that
+        # appears after Steam started is still visible inside it.
+        # Needs exec (no `noexec`) for Proton. Files are owned by uid 1000 = ghost.
+        # One-time after install: Steam → Settings → Storage → Add Drive →
+        #   /mnt/STEAM GAMES/SteamLibrary   (Steam finds the existing games)
         "/mnt/STEAM GAMES" = {
           device = "/dev/disk/by-uuid/a431e0ab-1dbd-4d25-bc2c-b23ecb058b64";
           fsType = "ext4";

@@ -13,8 +13,13 @@ in
         nixos.zsh
       ];
 
+      # Same UID/GID as on CachyOS (1000:1000) so files on the external ext4
+      # drives — e.g. the Steam library, whose top dir is mode 700 — stay yours.
+      users.groups.ghost.gid = 1000;
       users.users.ghost = {
         isNormalUser = true;
+        uid = 1000;
+        group = "ghost";
         description = "Ghost Ninja";
         shell = pkgs.zsh;
         extraGroups = [
