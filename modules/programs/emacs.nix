@@ -1,5 +1,5 @@
 # NeoSimple — your Emacs config (github.com/ElectricGhostNinja/NeoSimple),
-# on the pgtk (Wayland) build.
+# run by Neomacs (neomacs.nix).
 #
 # The config stays a normal git checkout in ~/.config/emacs rather than a
 # read-only store copy: Emacs writes packages and custom.el into it, and
@@ -25,13 +25,11 @@
       dir = "${config.xdg.configHome}/emacs";
     in
     {
-      programs.emacs = {
-        enable = true;
-        package = pkgs.emacs-pgtk;
-        # Prebuilt tree-sitter grammars: NeoSimple's treesit-auto finds them
-        # instead of prompting to compile each one.
-        extraPackages = epkgs: [ epkgs.treesit-grammars.with-all-grammars ];
-      };
+      # Prebuilt tree-sitter grammars where Emacs looks by default
+      # (~/.config/emacs/tree-sitter, git-ignored by NeoSimple), so treesit-auto
+      # never needs to compile one.
+      home.file.".config/emacs/tree-sitter".source =
+        "${pkgs.emacsPackages.treesit-grammars.with-all-grammars}/lib";
 
       home.packages = with pkgs; [
         git
@@ -42,7 +40,9 @@
       home.file.".local/bin/emacs-launcher".source =
         config.lib.file.mkOutOfStoreSymlink "${dir}/emacs-launcher";
 
-      home.activation.cloneNeoSimple = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      # Before linkGeneration: the tree-sitter link above would otherwise create
+      # ~/.config/emacs first and the clone would be skipped.
+      home.activation.cloneNeoSimple = lib.hm.dag.entryBetween [ "linkGeneration" ] [ "writeBoundary" ] ''
         if [ ! -e "${dir}" ]; then
           run ${lib.getExe pkgs.git} clone ${repo} "${dir}" \
             || echo "NeoSimple clone failed (offline?); it will be retried on the next activation" >&2
