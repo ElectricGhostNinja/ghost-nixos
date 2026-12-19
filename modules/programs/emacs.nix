@@ -8,6 +8,9 @@
       programs.emacs = {
         enable = true;
         package = pkgs.emacs-pgtk;
+        # Prebuilt tree-sitter grammars: NeoSimple's treesit-auto finds them
+        # instead of prompting to compile each one.
+        extraPackages = epkgs: [ epkgs.treesit-grammars.with-all-grammars ];
       };
 
       home.activation.cloneNeoSimple = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
