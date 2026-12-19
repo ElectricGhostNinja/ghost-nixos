@@ -50,6 +50,7 @@ in
       emacs
       neomacs
       mega
+      mail
       dev
     ];
 

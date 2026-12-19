@@ -11,7 +11,7 @@ modules/
 ├── flake-parts.nix          # systems, flake.modules option, formatter
 ├── system/                  # nix, base, boot (Limine), btrfs, performance, home-manager
 ├── desktop/                 # plasma, noctalia, audio, fonts, bluetooth, printing
-├── programs/                # apps, gaming, jellyfin, dev, emacs, neomacs, ghostty, git, ssh
+├── programs/                # apps, gaming, jellyfin, dev, emacs, neomacs, mail, mega, ghostty, git, ssh
 ├── shell/zsh/               # zsh (nixos + homeManager halves) + vendored *.zsh files
 ├── users/ghost.nix          # NixOS user + home-manager profile
 └── hosts/ninja-pc/          # composition, hardware, disko layout, external drives, test VM
@@ -98,7 +98,11 @@ nix fmt               # format
 6. Log in as `ghost` / `changeme`, run `passwd`. Restore backups selectively —
    **don't** restore `~/.config/zsh`, `~/.ssh/config`, `~/.config/ghostty` or `~/.config/autostart/megasync.desktop`
    (home-manager owns those now). `~/.config/emacs` (NeoSimple) is cloned automatically and stays a normal git checkout: edit, commit and `git pull` it there.
-7. **Games on the external drive** — see below. Nothing needs re-downloading.
+7. **Mail (mu4e):** run `mail-setup you@gmail.com`. It writes the personal
+   mail files (kept out of git, since this repo is public), asks for the Gmail
+   app password (stored in the keyring) and does the first sync into `~/Mail`.
+   Then `C-c m` in Emacs/Neomacs. See `modules/programs/mail/`.
+8. **Games on the external drive** — see below. Nothing needs re-downloading.
 
 ## Games on the external `STEAM GAMES` drive
 
