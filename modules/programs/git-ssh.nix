@@ -15,11 +15,11 @@
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
-      matchBlocks."github.com" = {
-        hostname = "github.com";
-        user = "git";
-        identityFile = "~/.ssh/github_key";
-        identitiesOnly = true;
+      settings."github.com" = {
+        HostName = "github.com";
+        User = "git";
+        IdentityFile = "~/.ssh/github_key";
+        IdentitiesOnly = true;
       };
     };
   };

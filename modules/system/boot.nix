@@ -1,4 +1,4 @@
-# Limine + latest kernel + quiet Plymouth boot with systemd initrd.
+# Limine + latest kernel + quiet Plymouth boot.
 {
   flake.modules.nixos.boot =
     { pkgs, ... }:
@@ -15,10 +15,9 @@
 
       boot.kernelPackages = pkgs.linuxPackages_latest;
 
-      boot.initrd.systemd.enable = true;
+      # (systemd initrd is the only initrd on current nixpkgs; nothing to enable)
       boot.plymouth.enable = true;
       boot.consoleLogLevel = 3;
-      boot.initrd.verbose = false;
       boot.kernelParams = [
         "quiet"
         "splash"
