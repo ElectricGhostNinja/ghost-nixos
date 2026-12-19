@@ -33,8 +33,20 @@ Pick in `modules/hosts/ninja-pc/default.nix` imports, then rebuild:
 | `plasma` only | Plasma Login Manager | Plasma |
 
 Noctalia family: Umbriel compositor (+ its portal), Noctalia shell, Luciole file
-manager, noctalia-greeter. Umbriel config = packaged defaults + Noctalia autostart
-+ `Mod+Return` → Ghostty (`modules/desktop/noctalia.nix`).
+manager, noctalia-greeter. Umbriel config = packaged defaults + Noctalia's
+generated colors + Noctalia's recommended look (blur, borders, rounded corners)
+(`modules/desktop/noctalia.nix`).
+
+Umbriel keys: `Mod` launcher · `Mod+Return` Ghostty · `Mod+E` Luciole ·
+`Mod+S` control center · `Mod+Comma` Noctalia settings · `Alt+Tab` switcher ·
+`Mod+Shift+A` screenshot + annotate · media/brightness keys.
+
+Also wired up: lock screen (PAM), night light, monitor brightness over DDC/CI
+(`i2c`), screen recorder plugin (gpu-screen-recorder), live theming of Umbriel,
+Luciole, btop and Emacs. GTK/Qt/KDE/Ghostty templates are off by default
+because they'd also restyle Plasma; turn them on in Settings → Templates.
+
+Terminal file manager: `y` opens yazi and cds to where you quit.
 
 ## Test VM
 

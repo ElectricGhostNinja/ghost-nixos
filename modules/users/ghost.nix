@@ -31,6 +31,7 @@ in
           "lp"
           "gamemode"
           "uinput"
+          "i2c" # monitor brightness via ddcutil
         ];
         # Only used when the account is first created. Change it with `passwd`.
         initialPassword = "changeme";
@@ -42,6 +43,7 @@ in
   flake.modules.homeManager.ghost = {
     imports = with homeManager; [
       zsh
+      yazi
       git
       ssh
       ghostty
