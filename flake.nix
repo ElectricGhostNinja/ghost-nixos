@@ -20,6 +20,10 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Neomacs (GPU Emacs in Rust). Pinned to a release tag, and deliberately
+    # NOT following our nixpkgs so its Cachix binaries match (no source build).
+    neomacs.url = "github:eval-exec/neomacs/v0.0.22";
   };
 
   # Dendritic: every .nix file under ./modules is a flake-parts module.

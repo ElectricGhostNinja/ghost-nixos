@@ -48,6 +48,7 @@ in
       ssh
       ghostty
       emacs
+      neomacs
       dev
     ];
 

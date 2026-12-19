@@ -10,6 +10,15 @@
         "root"
         "@wheel"
       ];
+      # Prebuilt Neomacs + its WPE WebKit (what --accept-flake-config enables).
+      extra-substituters = [
+        "https://eval-exec.cachix.org"
+        "https://nix-wpe-webkit.cachix.org"
+      ];
+      extra-trusted-public-keys = [
+        "eval-exec.cachix.org-1:xvopUI7X7+Vt1gaSsWJ0PQFPP66vs8v5iIaz6boxf64="
+        "nix-wpe-webkit.cachix.org-1:ItCjHkz1Y5QcwqI9cTGNWHzcox4EqcXqKvOygxpwYHE="
+      ];
     };
 
     nixpkgs.config.allowUnfree = true;

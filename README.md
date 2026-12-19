@@ -11,7 +11,7 @@ modules/
 ├── flake-parts.nix          # systems, flake.modules option, formatter
 ├── system/                  # nix, base, boot (Limine), btrfs, performance, home-manager
 ├── desktop/                 # plasma, noctalia, audio, fonts, bluetooth, printing
-├── programs/                # apps, gaming, jellyfin, dev, emacs, ghostty, git, ssh
+├── programs/                # apps, gaming, jellyfin, dev, emacs, neomacs, ghostty, git, ssh
 ├── shell/zsh/               # zsh (nixos + homeManager halves) + vendored *.zsh files
 ├── users/ghost.nix          # NixOS user + home-manager profile
 └── hosts/ninja-pc/          # composition, hardware, disko layout, external drives, test VM
@@ -86,7 +86,11 @@ nix fmt               # format
    and compare with `modules/hosts/ninja-pc/hardware.nix`.
 5. Install:
    ```sh
-   sudo nixos-install --flake /tmp/cfg#Ninja-PC --no-root-passwd
+   # The --option lines let the installer download prebuilt Neomacs instead
+   # of compiling it (the installed system has these caches configured).
+   sudo nixos-install --flake /tmp/cfg#Ninja-PC --no-root-passwd \
+     --option extra-substituters "https://eval-exec.cachix.org https://nix-wpe-webkit.cachix.org" \
+     --option extra-trusted-public-keys "eval-exec.cachix.org-1:xvopUI7X7+Vt1gaSsWJ0PQFPP66vs8v5iIaz6boxf64= nix-wpe-webkit.cachix.org-1:ItCjHkz1Y5QcwqI9cTGNWHzcox4EqcXqKvOygxpwYHE="
    sudo cp -r /tmp/cfg /mnt/home/ghost/nixos-config
    sudo chown -R 1000:1000 /mnt/home/ghost/nixos-config
    reboot
