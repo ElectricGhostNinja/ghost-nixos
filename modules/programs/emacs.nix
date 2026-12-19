@@ -1,9 +1,29 @@
-# Emacs (pgtk build for Wayland) + your NeoSimple config.
-# The config stays a normal git checkout in ~/.config/emacs because Emacs
-# writes packages and custom.el into it; it's cloned on first activation.
+# NeoSimple — your Emacs config (github.com/ElectricGhostNinja/NeoSimple),
+# on the pgtk (Wayland) build.
+#
+# The config stays a normal git checkout in ~/.config/emacs rather than a
+# read-only store copy: Emacs writes packages and custom.el into it, and
+# Noctalia rewrites themes/noctalia-theme.el. Edit/commit/push it there as
+# usual; `git -C ~/.config/emacs pull` to update. It is cloned on first
+# activation if missing.
+#
+# Everything NeoSimple needs from outside Emacs lives here or nearby:
+#   language servers + toolchains  -> dev.nix
+#   JetBrains Mono Nerd Font       -> fonts.nix (icon font self-installs)
+#   rg / fd for consult            -> shell/zsh
+#   git for magit                  -> below
 {
   flake.modules.homeManager.emacs =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      repo = "https://github.com/ElectricGhostNinja/NeoSimple.git";
+      dir = "${config.xdg.configHome}/emacs";
+    in
     {
       programs.emacs = {
         enable = true;
@@ -13,9 +33,18 @@
         extraPackages = epkgs: [ epkgs.treesit-grammars.with-all-grammars ];
       };
 
+      home.packages = with pkgs; [
+        git
+        gtk3 # gtk-launch, used by the app launcher to start apps
+      ];
+
+      # The app launcher script, run from the checkout so edits apply at once.
+      home.file.".local/bin/emacs-launcher".source =
+        config.lib.file.mkOutOfStoreSymlink "${dir}/emacs-launcher";
+
       home.activation.cloneNeoSimple = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        if [ ! -e "$HOME/.config/emacs" ]; then
-          run ${lib.getExe pkgs.git} clone https://github.com/ElectricGhostNinja/NeoSimple.git "$HOME/.config/emacs" \
+        if [ ! -e "${dir}" ]; then
+          run ${lib.getExe pkgs.git} clone ${repo} "${dir}" \
             || echo "NeoSimple clone failed (offline?); it will be retried on the next activation" >&2
         fi
       '';

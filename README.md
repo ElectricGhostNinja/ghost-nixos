@@ -37,7 +37,7 @@ manager, noctalia-greeter. Umbriel config = packaged defaults + Noctalia's
 generated colors + Noctalia's recommended look (blur, borders, rounded corners)
 (`modules/desktop/noctalia.nix`).
 
-Umbriel keys: `Mod` launcher · `Mod+Return` Ghostty · `Mod+E` Luciole ·
+Umbriel keys: `Mod` launcher · `Mod+Return` Ghostty · `Mod+E` Luciole · `Mod+D` NeoSimple app launcher ·
 `Mod+S` control center · `Mod+Comma` Noctalia settings · `Alt+Tab` switcher ·
 `Mod+Shift+A` screenshot + annotate · media/brightness keys.
 
@@ -93,7 +93,7 @@ nix fmt               # format
    ```
 6. Log in as `ghost` / `changeme`, run `passwd`. Restore backups selectively —
    **don't** restore `~/.config/zsh`, `~/.ssh/config` or `~/.config/ghostty`
-   (home-manager owns those now). `~/.config/emacs` is cloned automatically.
+   (home-manager owns those now). `~/.config/emacs` (NeoSimple) is cloned automatically and stays a normal git checkout: edit, commit and `git pull` it there.
 7. **Games on the external drive** — see below. Nothing needs re-downloading.
 
 ## Games on the external `STEAM GAMES` drive

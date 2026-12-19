@@ -67,7 +67,7 @@ in
     };
 
   flake.modules.homeManager.noctalia =
-    { osConfig, ... }:
+    { config, osConfig, ... }:
     let
       withPlasma = osConfig.services.desktopManager.plasma6.enable;
     in
@@ -136,6 +136,11 @@ in
         blur = true
         blur_optimized = true
 
+        # NeoSimple's app launcher (emacs-launcher): a small floating picker.
+        [[window_rule]]
+        match.title = "^Emacs Launcher$"
+        default_floating = true
+
         [[layer_rule]]
         match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
         blur = true
@@ -145,6 +150,7 @@ in
         [keybinds]
         "Mod+Return" = { action = "spawn ghostty", repeat = false }
         "Mod+E" = "spawn luciole"
+        "Mod+D" = "spawn ${config.home.homeDirectory}/.local/bin/emacs-launcher"
         "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
         "Mod+S" = "spawn noctalia msg panel-toggle control-center"
         "Mod+Comma" = "spawn noctalia msg settings-toggle"
