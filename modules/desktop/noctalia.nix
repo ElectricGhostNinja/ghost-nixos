@@ -141,6 +141,12 @@ in
         match.title = "^Emacs Launcher$"
         default_floating = true
 
+        # Workspace 2 = gaming: Steam, its games, Gamescope, Heroic, and Battle.net
+        # (a non-Steam shortcut, so it shows up as steam_app_<id> too).
+        [[window_rule]]
+        match.app_id = "^(steam|steam_app_[0-9]+|gamescope|heroic|com[.]heroicgameslauncher[.]hgl)$"
+        default_workspace = 2
+
         [[layer_rule]]
         match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
         blur = true
@@ -151,6 +157,13 @@ in
         "Mod+Return" = { action = "spawn ghostty", repeat = false }
         "Mod+E" = "spawn luciole"
         "Mod+D" = "spawn ${config.home.homeDirectory}/.local/bin/emacs-launcher"
+        # App launchers: browser, editor, file manager
+        "Mod+B" = { action = "spawn firefox", repeat = false }
+        "Mod+T" = { action = "spawn emacs", repeat = false }
+        "Mod+F" = { action = "spawn luciole", repeat = false }
+        # Mod+T / Mod+F were floating / fullscreen in the packaged defaults; moved here
+        "Mod+V" = { action = "window-toggle-floating", repeat = false }
+        "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
         "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
         "Mod+S" = "spawn noctalia msg panel-toggle control-center"
         "Mod+Comma" = "spawn noctalia msg settings-toggle"
