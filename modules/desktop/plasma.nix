@@ -29,8 +29,11 @@
         ++ (with pkgs; [
           wl-clipboard
           gnome-disk-utility
-          # Gruvbox look (color scheme lives in ~/.local/share/color-schemes)
-          gruvbox-plus-icons # icon theme "Gruvbox-Plus-Dark"
+          # Desktop look: Gruvbox colors (color scheme lives in
+          # ~/.local/share/color-schemes), Tokyo Night icons, Dracula window
+          # decorations, Gruvbox cursors.
+          (tokyonight-gtk-theme.override { iconVariants = [ "Dark" ]; }) # icon theme "Tokyonight-Dark"
+          dracula-theme # window decoration "Dracula" (Aurorae)
           capitaine-cursors-themed # cursor theme "Capitaine Cursors (Gruvbox)"
         ]);
     };
